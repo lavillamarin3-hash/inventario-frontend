@@ -1,0 +1,125 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Inventario de Equipos Tecnológicos</h2>
+
+  <!-- Buscar Equipo -->
+  <div class="card mb-4">
+    <div class="card-header">Buscar Equipo</div>
+
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-8">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Ingrese el código"
+            [(ngModel)]="codigoBuscar"
+          />
+        </div>
+
+        <div class="col-md-4">
+          <button class="btn btn-primary me-2" (click)="buscarEquipo()">Buscar</button>
+          <button class="btn btn-secondary" (click)="cargarEquipos()">Mostrar Todos</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registrar Equipo -->
+  <div class="card mb-4">
+    <div class="card-header">Registrar Equipo</div>
+
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Código"
+            [(ngModel)]="nuevoEquipo.codigo"
+          />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Nombre"
+            [(ngModel)]="nuevoEquipo.nombre"
+          />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Categoría"
+            [(ngModel)]="nuevoEquipo.categoria"
+          />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Laboratorio"
+            [(ngModel)]="nuevoEquipo.laboratorio"
+          />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Estado"
+            [(ngModel)]="nuevoEquipo.estado"
+          />
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Responsable"
+            [(ngModel)]="nuevoEquipo.responsable"
+          />
+        </div>
+      </div>
+
+      <button class="btn btn-success" (click)="guardarEquipo()">Registrar Equipo</button>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Laboratorio</th>
+        <th>Estado</th>
+        <th>Responsable</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (equipo of equipos; track equipo.codigo) {
+        <tr>
+          <td>{{ equipo.codigo }}</td>
+          <td>{{ equipo.nombre }}</td>
+          <td>{{ equipo.categoria }}</td>
+          <td>{{ equipo.laboratorio }}</td>
+          <td>{{ equipo.estado }}</td>
+          <td>{{ equipo.responsable }}</td>
+
+          <td>
+            <button class="btn btn-warning btn-sm" (click)="actualizarEstado(equipo.codigo)">
+              Cambiar Estado
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

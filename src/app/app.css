@@ -1,0 +1,58 @@
+/* ======================= */
+/* MODO OSCURO */
+/* ======================= */
+
+.bg-dark{
+    background:#1f2937 !important;
+    color:white !important;
+    min-height:100vh;
+}
+
+.bg-dark .card{
+    background:#374151 !important;
+    color:white !important;
+    border:none;
+}
+
+.bg-dark .card-header{
+    background:#111827 !important;
+    color:white !important;
+}
+
+.bg-dark .table{
+    color:white !important;
+}
+
+.bg-dark .table th,
+.bg-dark .table td{
+    color:white !important;
+}
+
+.bg-dark thead{
+    background:#4b5563 !important;
+}
+
+.bg-dark input{
+    background:#4b5563 !important;
+    color:white !important;
+    border:1px solid #6b7280;
+}
+
+.bg-dark input::placeholder{
+    color:#d1d5db;
+}
+
+.bg-dark .alert{
+    border:none;
+}
+
+.bg-dark footer{
+    background:#111827 !important;
+}
+
+.bg-dark strong,
+.bg-dark p,
+.bg-dark h2,
+.bg-dark h5{
+    color:white !important;
+}

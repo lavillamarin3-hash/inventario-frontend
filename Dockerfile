@@ -1,7 +1,19 @@
-FROM nginx:alpine
+# hecho por Luis Andres Villamarin Peña
 
-COPY dist/inventario-frontend/browser /usr/share/nginx/html
+FROM node:20
 
-EXPOSE 80
+WORKDIR /app
 
-CMD ["nginx", "-g", "daemon off;"]
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+RUN npm run build
+
+RUN npm install -g http-server
+
+EXPOSE 8080
+
+CMD ["http-server", "dist/inventario-frontend/browser", "-p", "8080"]

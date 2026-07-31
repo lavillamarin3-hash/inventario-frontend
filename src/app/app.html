@@ -1,125 +1,197 @@
-<div class="container mt-4">
-  <h2 class="text-center mb-4">Inventario de Equipos Tecnológicos</h2>
+<!-- hecho por Luis Andres Villamarin Peña -->
+<div
+  class="container mt-4"
+  [ngClass]="{
+    'bg-dark text-white p-4 rounded': modoOscuro,
+    'bg-light': !modoOscuro,
+  }"
+>
+  <!-- hecho por Luis Andres Villamarin Peña - Encabezado -->
+  <div
+    class="text-white text-center p-4 rounded-4 shadow-lg mb-4"
+    style="background: linear-gradient(135deg, #4f46e5, #7c3aed)"
+  >
+    <h2>💻 TechInventory Solutions</h2>
 
-  <!-- Buscar Equipo -->
-  <div class="card mb-4">
-    <div class="card-header">Buscar Equipo</div>
+    <p class="mb-1 fs-5">Sistema de Gestión de Préstamos de Equipos Tecnológicos</p>
+
+    <h5>📦 Equipos registrados: {{ equipos.length }}</h5>
+
+    <div class="mt-3">
+      <button class="btn btn-dark" (click)="cambiarTema()">
+        {{ modoOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- hecho por Luis Andres Villamarin Peña - Buscar Equipo -->
+  <div class="card shadow-lg border-0 mb-4">
+    <div class="card-header text-white" style="background: #4338ca">🔎 Consultar Equipo</div>
 
     <div class="card-body">
-      <div class="row">
+      <div class="row g-2">
         <div class="col-md-8">
           <input
             type="text"
-            class="form-control"
-            placeholder="Ingrese el código"
+            class="form-control form-control-lg"
+            placeholder="Ingrese el código del equipo..."
             [(ngModel)]="codigoBuscar"
           />
         </div>
 
-        <div class="col-md-4">
-          <button class="btn btn-primary me-2" (click)="buscarEquipo()">Buscar</button>
-          <button class="btn btn-secondary" (click)="cargarEquipos()">Mostrar Todos</button>
+        <div class="col-md-4 d-flex gap-2">
+          <button class="btn btn-outline-primary w-100" (click)="buscarEquipo()">🔍 Buscar</button>
+
+          <button class="btn btn-outline-dark w-100" (click)="cargarEquipos()">📋 Mostrar</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Registrar Equipo -->
-  <div class="card mb-4">
-    <div class="card-header">Registrar Equipo</div>
+  <!-- Información -->
 
-    <div class="card-body">
-      <div class="row">
-        <div class="col-md-4 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Código"
-            [(ngModel)]="nuevoEquipo.codigo"
-          />
-        </div>
+  <div
+    class="alert border-0 shadow-lg mb-4"
+    [ngStyle]="{
+      background: modoOscuro ? '#334155' : '#eef2ff',
+      color: modoOscuro ? 'white' : '#312e81',
+    }"
+  >
+    <h5>📋 Gestión de Préstamos</h5>
 
-        <div class="col-md-4 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Nombre"
-            [(ngModel)]="nuevoEquipo.nombre"
-          />
-        </div>
+    <p class="mb-3">
+      Seleccione un equipo para registrar un préstamo y consultar su disponibilidad.
+    </p>
 
-        <div class="col-md-4 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Categoría"
-            [(ngModel)]="nuevoEquipo.categoria"
-          />
-        </div>
+    @if (equipoSeleccionado) {
+      <div class="card border-success shadow">
+        <div class="card-header bg-success text-white">📋 Resumen del Préstamo</div>
 
-        <div class="col-md-4 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Laboratorio"
-            [(ngModel)]="nuevoEquipo.laboratorio"
-          />
-        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <p><strong>🆔 Código:</strong> {{ equipoSeleccionado.codigo }}</p>
 
-        <div class="col-md-4 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Estado"
-            [(ngModel)]="nuevoEquipo.estado"
-          />
-        </div>
+              <p><strong>💻 Equipo:</strong> {{ equipoSeleccionado.nombre }}</p>
 
-        <div class="col-md-4 mb-3">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Responsable"
-            [(ngModel)]="nuevoEquipo.responsable"
-          />
+              <p><strong>📂 Categoría:</strong> {{ equipoSeleccionado.categoria }}</p>
+            </div>
+
+            <div class="col-md-6">
+              <p><strong>🏢 Laboratorio:</strong> {{ equipoSeleccionado.laboratorio }}</p>
+
+              <p><strong>👤 Responsable:</strong> {{ equipoSeleccionado.responsable }}</p>
+
+              <p>
+                <strong>Estado:</strong>
+
+                @if (equipoSeleccionado.estado == 'Disponible') {
+                  <span class="badge bg-success ms-2"> Disponible </span>
+                } @else if (equipoSeleccionado.estado == 'Prestado') {
+                  <span class="badge bg-danger ms-2"> Prestado </span>
+                } @else {
+                  <span class="badge bg-warning text-dark ms-2">
+                    {{ equipoSeleccionado.estado }}
+                  </span>
+                }
+              </p>
+
+              <p>
+                <strong>📦 Total de préstamos:</strong>
+
+                {{ totalPrestamos }}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-
-      <button class="btn btn-success" (click)="guardarEquipo()">Registrar Equipo</button>
-    </div>
+    }
   </div>
 
   <!-- Tabla -->
-  <table class="table table-bordered table-striped table-hover">
-    <thead class="table-dark">
-      <tr>
-        <th>Código</th>
-        <th>Nombre</th>
-        <th>Categoría</th>
-        <th>Laboratorio</th>
-        <th>Estado</th>
-        <th>Responsable</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
 
-    <tbody>
-      @for (equipo of equipos; track equipo.codigo) {
-        <tr>
-          <td>{{ equipo.codigo }}</td>
-          <td>{{ equipo.nombre }}</td>
-          <td>{{ equipo.categoria }}</td>
-          <td>{{ equipo.laboratorio }}</td>
-          <td>{{ equipo.estado }}</td>
-          <td>{{ equipo.responsable }}</td>
+  <div class="card shadow-lg border-0">
+    <div class="card-header text-white" style="background: #312e81">📦 Inventario de Equipos</div>
 
-          <td>
-            <button class="btn btn-warning btn-sm" (click)="actualizarEstado(equipo.codigo)">
-              Cambiar Estado
-            </button>
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead style="background: #c7d2fe">
+            <tr>
+              <th>🆔 Código</th>
+
+              <th>💻 Nombre</th>
+
+              <th>📂 Categoría</th>
+
+              <th>🏢 Laboratorio</th>
+
+              <th>⚙ Estado</th>
+
+              <th>👤 Responsable</th>
+
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (equipo of equipos; track equipo.codigo) {
+              <tr>
+                <td>{{ equipo.codigo }}</td>
+
+                <td>
+                  <strong>{{ equipo.nombre }}</strong>
+                </td>
+
+                <td>{{ equipo.categoria }}</td>
+
+                <td>{{ equipo.laboratorio }}</td>
+
+                <td>
+                  @if (equipo.estado == 'Disponible') {
+                    <span class="badge bg-success rounded-pill px-3 py-2"> 🟢 Disponible </span>
+                  } @else if (equipo.estado == 'Prestado') {
+                    <span class="badge bg-danger rounded-pill px-3 py-2"> 🔴 Prestado </span>
+                  } @else {
+                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2">
+                      🟡 {{ equipo.estado }}
+                    </span>
+                  }
+                </td>
+
+                <td>{{ equipo.responsable }}</td>
+
+                <td class="text-center">
+                  <button
+                    class="btn btn-outline-success btn-sm me-2"
+                    (click)="seleccionarEquipo(equipo)"
+                  >
+                    📋 Seleccionar
+                  </button>
+
+                  <button
+                    class="btn btn-warning btn-sm text-dark"
+                    (click)="registrarPrestamo(equipo.codigo)"
+                  >
+                    📦 Registrar préstamo
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer
+    class="text-white text-center rounded-4 shadow-lg p-4 mt-4"
+    style="background: linear-gradient(135deg, #312e81, #6366f1)"
+  >
+    <h5>💻 TechInventory Solutions</h5>
+
+    <p class="mb-1">Sistema de Gestión de Préstamos de Equipos Tecnológicos</p>
+
+    <small> © 2026 | Desarrollado por Luis Andres Villamarin Peña </small>
+  </footer>
 </div>

@@ -15,113 +15,132 @@ import { Equipo } from './models/equipo';
 })
 export class App implements OnInit {
 
+  // hecho por Luis Andres Villamarin Peña - Lista de equipos
   equipos: Equipo[] = [];
 
+  // hecho por Luis Andres Villamarin Peña - Código de búsqueda
   codigoBuscar: string = '';
 
-  nuevoEquipo: Equipo = {
-    codigo: '',
-    nombre: '',
-    categoria: '',
-    laboratorio: '',
-    estado: '',
-    responsable: ''
-  };
+  // hecho por Luis Andres Villamarin Peña - Equipo seleccionado
+  equipoSeleccionado: Equipo | null = null;
+
+  // hecho por Luis Andres Villamarin Peña - Total de préstamos realizados
+  totalPrestamos: number = 0;
+
+  // hecho por Luis Andres Villamarin Peña - Modo oscuro
+  modoOscuro: boolean = false;
 
   constructor(private equipoService: EquipoService) { }
 
+  // hecho por Luis Andres Villamarin Peña
   ngOnInit(): void {
     this.cargarEquipos();
   }
 
+  // hecho por Luis Andres Villamarin Peña
+  cambiarTema(): void {
+    this.modoOscuro = !this.modoOscuro;
+  }
+
+  // hecho por Luis Andres Villamarin Peña - Cargar todos los equipos
   cargarEquipos(): void {
 
-  this.equipoService.obtenerEquipos().subscribe({
+    this.equipoService.obtenerEquipos().subscribe({
 
-    next: (data) => {
+      next: (data) => {
 
-      this.equipos = data;
+        this.equipos = data;
 
-      localStorage.setItem('equipos', JSON.stringify(data));
+        localStorage.setItem('equipos', JSON.stringify(data));
 
-    },
+      },
 
-    error: () => {
+      error: () => {
 
-      const datos = localStorage.getItem('equipos');
+        const datos = localStorage.getItem('equipos');
 
-      if (datos) {
-        this.equipos = JSON.parse(datos);
+        if (datos) {
+
+          this.equipos = JSON.parse(datos);
+
+        }
+
       }
 
-    }
+    });
 
-  });
+  }
 
-}
+  // hecho por Luis Andres Villamarin Peña - Buscar equipo
   buscarEquipo(): void {
 
     if (this.codigoBuscar.trim() === '') {
+
       this.cargarEquipos();
       return;
+
     }
 
     this.equipoService.obtenerEquipo(this.codigoBuscar).subscribe({
+
       next: (data) => {
+
         this.equipos = [data];
+
       },
+
       error: () => {
+
         alert('Equipo no encontrado');
+
       }
+
     });
 
   }
 
-  guardarEquipo(): void {
+  // hecho por Luis Andres Villamarin Peña - Seleccionar equipo
+  seleccionarEquipo(equipo: Equipo): void {
 
-    this.equipoService.agregarEquipo(this.nuevoEquipo).subscribe({
+    this.equipoSeleccionado = { ...equipo };
+
+  }
+
+  // hecho por Luis Andres Villamarin Peña - Registrar préstamo
+  registrarPrestamo(codigo: string): void {
+
+    this.equipoService.actualizarEstado(codigo, {
+
+      estado: 'Prestado'
+
+    }).subscribe({
+
       next: () => {
 
-        this.cargarEquipos();
+        const equipo = this.equipos.find(e => e.codigo === codigo);
 
-        this.codigoBuscar = '';
+        if (equipo) {
 
-        this.nuevoEquipo = {
-          codigo: '',
-          nombre: '',
-          categoria: '',
-          laboratorio: '',
-          estado: '',
-          responsable: ''
-        };
+          equipo.estado = 'Prestado';
 
-        alert('Equipo registrado correctamente');
+          this.equipoSeleccionado = { ...equipo };
+
+        }
+
+        this.totalPrestamos++;
+
+        alert('Préstamo registrado correctamente.');
 
       },
+
       error: (err) => {
+
         console.error(err);
+
       }
+
     });
 
   }
-
-  actualizarEstado(codigo: string): void {
-
-  this.equipoService.actualizarEstado(codigo, {
-    estado: 'En mantenimiento'
-  }).subscribe({
-
-    next: () => {
-      alert('Estado actualizado correctamente');
-      this.cargarEquipos();
-    },
-
-    error: (err) => {
-      console.error(err);
-    }
-
-  });
-
-}
 
 }
